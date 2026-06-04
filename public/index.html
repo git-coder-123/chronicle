@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronicle // Gamified Dev Journey</title>
+  <!-- Google Fonts: Outfit (modern body/headers) and Fira Code (monospaced terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Glow FX -->
+  <div class="glow-bg glow-lavender"></div>
+  <div class="glow-bg glow-pink"></div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">CHRONICLE<span>.js</span></a>
+      <nav class="nav-links">
+        <a href="#timeline">Timeline</a>
+        <a href="#console">Terminal</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-badge">System Status: Active</div>
+      <h1 class="hero-title">Crafting Digital Worlds with <span class="gradient-text">Lavender & Light</span></h1>
+      <p class="hero-subtitle">Welcome to my interactive workspace. Scroll down to unlock my career timeline milestones, explore active codebases, or run interactive terminal commands in real-time.</p>
+      <div class="hero-cta">
+        <a href="#console" class="btn btn-primary">Open Terminal</a>
+        <a href="#timeline" class="btn btn-secondary">Explore Journey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Timeline Section -->
+  <section id="timeline" class="timeline-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">The Quest Journey</h2>
+        <p class="section-subtitle">Chronological progress markers showing completed and locked developer levels.</p>
+      </div>
+      <div class="timeline-container" id="timeline-list">
+        <!-- JS will populate milestones here -->
+        <div class="timeline-loading">Loading journey map...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Console Section -->
+  <section id="console" class="console-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Terminal Console Emulator</h2>
+        <p class="section-subtitle">Query the systems directly. Run CLI commands to fetch database records.</p>
+      </div>
+
+      <!-- Glass Terminal Container -->
+      <div class="terminal-container">
+        <div class="terminal-bar">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="terminal-title">guest@chronicle:~</div>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="terminal-line">Welcome to Chronicle Shell v1.0.0.</div>
+          <div class="terminal-line">Type <span class="term-highlight">help</span> to view all available directory commands.</div>
+          <br>
+        </div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt">guest@chronicle:~$</span>
+          <input type="text" id="terminal-input" placeholder="type a command..." autocomplete="off" autofocus>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Active Repositories</h2>
+        <p class="section-subtitle">Open-source works and live systems database. Trigger details in the console using `run [name]`</p>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+        <!-- JS will populate projects here -->
+        <div class="projects-loading">Loading code repositories...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Quest Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-card glass-panel">
+        <div class="contact-header">
+          <h2 class="section-title">Initiate Contact Quest</h2>
+          <p class="section-subtitle">Drop a message to initiate communication. Records are written straight to MongoDB.</p>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Name</label>
+              <input type="text" id="contact-name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message Details</label>
+            <textarea id="contact-message" rows="5" placeholder="Tell me about your quest..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-submit">Submit Message</button>
+        </form>
+        <div id="form-feedback" class="form-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Chronicle.js. Crafted with Lavender, Pink & Glassmorphism.</p>
+  </footer>
+
+  <!-- Floating Admin Gear Button -->
+  <button id="admin-trigger-btn" class="admin-trigger-btn" title="Open Admin Panel">⚙️</button>
+
+  <!-- Admin Panel overlay container -->
+  <div id="admin-panel" class="admin-panel glass-panel hidden">
+    <div class="admin-panel-header">
+      <h3>Admin Console</h3>
+      <button id="admin-close-btn" class="close-btn">&times;</button>
+    </div>
+    
+    <!-- Authentication Block -->
+    <div id="admin-auth-section" class="admin-section">
+      <p class="section-subtitle">Enter admin password to unlock project editing.</p>
+      <div class="form-group" style="margin-top: 1rem;">
+        <input type="password" id="admin-password-input" placeholder="Password..." required>
+      </div>
+      <button id="admin-login-btn" class="btn btn-primary btn-submit" style="padding: 10px; margin-top: 0.5rem;">Authenticate</button>
+      <div id="admin-auth-feedback" class="form-feedback"></div>
+    </div>
+
+    <!-- Active CRUD Block -->
+    <div id="admin-crud-section" class="admin-section hidden">
+      <div class="admin-actions">
+        <button id="admin-add-project-btn" class="btn btn-primary btn-sm">Add Project</button>
+        <button id="admin-logout-btn" class="btn btn-secondary btn-sm">Lock Console</button>
+      </div>
+      
+      <!-- Current Projects list -->
+      <div class="admin-projects-list" id="admin-projects-list">
+        <!-- JS inserts items dynamically -->
+      </div>
+
+      <!-- Combined Add/Edit Project Form -->
+      <form id="project-editor-form" class="project-editor-form hidden">
+        <h4 id="editor-form-title">Create Project</h4>
+        <input type="hidden" id="edit-project-id">
+        
+        <div class="form-group">
+          <label for="edit-project-title">Title</label>
+          <input type="text" id="edit-project-title" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-project-description">Description</label>
+          <textarea id="edit-project-description" rows="2" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="edit-project-tags">Tags (comma-separated)</label>
+          <input type="text" id="edit-project-tags" placeholder="e.g. React, Node, WebSockets">
+        </div>
+        <div class="form-group">
+          <label for="edit-project-github">GitHub URL</label>
+          <input type="url" id="edit-project-github">
+        </div>
+        <div class="form-group">
+          <label for="edit-project-live">Live URL</label>
+          <input type="url" id="edit-project-live">
+        </div>
+        <div class="form-group">
+          <label for="edit-project-command">Terminal Command</label>
+          <input type="text" id="edit-project-command" placeholder="e.g. run tracker" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-project-output">Terminal Run Output</label>
+          <textarea id="edit-project-output" rows="3" placeholder="Output text on execution..." required></textarea>
+        </div>
+        
+        <div class="form-actions-row">
+          <button type="submit" id="save-project-btn" class="btn btn-primary btn-sm">Save</button>
+          <button type="button" id="cancel-project-btn" class="btn btn-secondary btn-sm">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
